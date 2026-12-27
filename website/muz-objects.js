@@ -1,1 +1,1 @@
-window.MZS_OBJ='ring:24,perfume:24,house:24,cupcake:24,burger:24,flower:24,car:24,phone:24,gift:24,camera:24,parcel:24,orange:24,tomato:24,dumbbell:24,heart:24,bulb:24,chair:24,strawberry:24,bean:24,tyre:24,bottle:24';
+window.MZS_OBJ='ring:24,perfume:24,house:24,cupcake:24,burger:24,flower:24,car:24,phone:24,gift:24,camera:24,parcel:24,orange:24,tomato:24,dumbbell:24,heart:24,bulb:24,chair:24,football:24,gear:24,hammer:24,coins:24,megaphone:24,capsule:24,record:24,book:24,strawberry:24,bean:24,tyre:24,bottle:24';
