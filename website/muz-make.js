@@ -4,7 +4,7 @@ var $=function(i){return document.getElementById(i)},esc=MZS.esc,OWN={},T=functi
 var S=null,M=null,CF=null,tab='Themes',ready=false,edit=null,FILES={},fn=0,pick=null;
 var CURS=['USD','IDR','EUR','GBP','SGD','MYR','THB','VND','PHP','INR','AUD','NZD','JPY','KRW','CNY','HKD','AED','SAR','QAR','KWD','BHD','OMR','TRY','CAD','MXN','BRL','ZAR','CHF','SEK','PKR','BDT','LKR','EGP','NGN','KES','MAD'];
 var geo=null;fetch('/ai/api/i18n/geo',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){geo=d}).catch(function(){});
-function send(keep){if(!ready||!CF)return;var c=JSON.parse(JSON.stringify(CF));$('fr').contentWindow.postMessage({mzs:swap(c),keep:!!keep},location.origin)}
+function send(keep){if(!CF)return;try{ready=ready||!!$('fr').contentWindow.MZS}catch(e){}if(!ready){clearTimeout(send.t);send.t=setTimeout(function(){send(keep)},200);return}var c=JSON.parse(JSON.stringify(CF));$('fr').contentWindow.postMessage({mzs:swap(c),keep:!!keep},location.origin)}
 /* own photos stay on this device until the site goes online */
 function swap(c){var u=function(x){return FILES[x]?FILES[x].url:x};c.ph=c.ph.map(u);c.items.forEach(function(i){i.ph=u(i.ph)});if(c.aph)c.aph=u(c.aph);return c}
 addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.mzsReady){ready=true;send()}});
