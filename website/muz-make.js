@@ -25,7 +25,7 @@ addEventListener('popstate',function(){if($('dg').open)$('dg').close();$('s2').h
 $('bk').onclick=function(e){if(edit)return;e.preventDefault();history.back()};
 $('vc').onclick=$('vp').onclick=function(){var p=this.id==='vp';$('pv').className='pv'+(p?' ph':'');$('vp').setAttribute('aria-pressed',p);$('vc').setAttribute('aria-pressed',!p);setTimeout(function(){send()},60)};
 $('sw').onclick=function(){var o=$('wk').classList.toggle('ed');this.textContent=T(o?'See it':'Change it')};
-var TB=['Themes','Words','Photos','Products','Look'];
+var TB=['Themes','Words','Photos','Products','Design'];
 function lab(t){return t==='Products'&&!CF.shop&&!CF.goods?'Services':t}
 function tabs(){$('tb').innerHTML=TB.map(function(t){return'<button role="tab" aria-selected="'+(t===tab)+'" data-t="'+t+'">'+lab(t)+'</button>'}).join('');panel()}
 $('tb').onclick=function(e){var b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;pick=null;tabs();$('bd').scrollTop=0}};
