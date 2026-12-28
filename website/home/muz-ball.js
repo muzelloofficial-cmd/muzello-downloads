@@ -20,7 +20,7 @@ $('bg').style.cssText=`height:${NZ*100}vh;top:0;bottom:auto;will-change:transfor
 try{window.createImageBitmap=undefined}catch(e){} // pictures inside the 3D file load as plain images
 const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
 const get=async(u,f)=>{const r=await fetch(u);if(!r.ok)throw Error(u);const n=r.headers.get('content-length')||1.68e6,d=r.body.getReader(),b=[];let g=0;for(;;){const{done,value}=await d.read();if(done)break;b.push(value);g+=value.length;f&&f(g/n)}return new Blob(b)};
-const [an,glb]=await Promise.all([fetch('/assets/muz-ball.json?v=1').then(r=>r.json()),get('/assets/muz-ball.glb?v=1',p=>$('ld').style.width=min(96,p*96)+'%').then(b=>b.arrayBuffer()).then(b=>loader.parseAsync(b,''))]);
+const [an,glb]=await Promise.all([fetch('/assets/muz-ball.json?v=2').then(r=>r.json()),get('/assets/muz-ball.glb?v=2',p=>$('ld').style.width=min(96,p*96)+'%').then(b=>b.arrayBuffer()).then(b=>loader.parseAsync(b,''))]);
 const N={};for(const o of[...glb.scene.children])N[o.name]=o;let glow=[],coreG=[],lapS;
 const glass=(op,c)=>new T.MeshPhysicalMaterial({color:c||0xffffff,roughness:.02,metalness:0,transparent:true,opacity:op,depthWrite:false,envMapIntensity:2.2,clearcoat:1,clearcoatRoughness:0});
 glb.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material;o.castShadow=o.receiveShadow=true;if(m.transmission>0){o.material=glass(.13);o.castShadow=false;o.renderOrder=5;return}
@@ -122,7 +122,7 @@ function pose(s_,c,mx,my){let t=0;for(const[a,b,x,y]of TL)if(s_<=b){t=mix(x,y,cl
 const SC=[[4.5,.55,4.7],[4.3,-.1,5.5],[5.3,-.5,4.2],[3.3,-.12,6.1],[6.5,-.3,3],[4.1,0,4.7],[3.7,0,5.3],[5.1,-.1,5.6],[3.6,0,3.8],[4.5,.55,4.7]];let F=SC.map(()=>({D:7,y:0}));
 // F: camera distance and height so that each scene fills the free space between the title and the tools
 const CHP=[0,1,2,2,3,3,4,5,6,7];
-function fit(){const el=[...document.querySelectorAll('.t')],n=$('nav').offsetHeight;F=SC.map((q,i)=>{let[h,c,w]=q;if(i==0||i==9){h=HW.h*1.06;c=0;w=HW.w}const e=el[CHP[i]],hd=e.querySelector('.hd'),ct=e.querySelector('.ct'),a=max(n+4,hd?hd.offsetTop+hd.offsetHeight+4:0),b=ct.offsetTop-10,free=max(110,b-a),D=max(h*W/(.72*free),w*1.04/.72),u=W/(.72*D);return{D,y:.5-((a+b)/2+c*u)/Hh}})}
+function fit(){const el=[...document.querySelectorAll('.t')],n=$('nav').offsetHeight;F=SC.map((q,i)=>{let[h,c,w]=q;if(i==0||i==9){h=HW.h*1.06;c=0;w=HW.w*(P?1.04:1.42)}const e=el[CHP[i]],hd=e.querySelector('.hd'),ct=e.querySelector('.ct'),a=max(n+4,hd?hd.offsetTop+hd.offsetHeight+4:0),b=ct.offsetTop-10,free=max(110,b-a),D=max(h*W/(.72*free),w*1.04/.72),u=W/(.72*D);return{D,y:.5-((a+b)/2+c*u)/Hh}})}
 function size(){const e=$('cv');W=e.clientWidth;Hh=e.clientHeight;P=W/Hh<1.15;R.setPixelRatio(min(devicePixelRatio,P?2:1.75));R.setSize(W,Hh,false);cam.aspect=W/Hh;const h=2*Math.atan(.36);cam.fov=2*Math.atan(Math.tan(h/2)/cam.aspect)*180/PI;cam.updateProjectionMatrix();if(wP!==P){wP=P;word()}fit()}size();document.fonts?.ready.then(size);new ResizeObserver(size).observe($('cv'));
 // one scroll moves one chapter; the story then plays by itself to its place
 const ts=[...document.querySelectorAll('.t')],sy=$('story'),NC=STOP.length;let t=0,mx=0,my=0,tx=0,ty=0,ch=0,from=0,to=0,tw=1,dur=1,arrived=-1;const H1=()=>sy.offsetHeight/NC;
@@ -151,7 +151,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.t
 const press=(box,f)=>{const b=[...$(box).querySelectorAll('button')];b.forEach((e,i)=>e.onclick=()=>{b.forEach(q=>q.setAttribute('aria-pressed',q==e));f(i,e)});return b};
 // 2 how much work
 const MD=[['How much is 15% of 240?','36.'],['What does coffee cost today?','It looks on the internet and shows you where it found the answer.'],['Should I open a second shop?','It compares your costs, sales and risks, then answers.'],['Send invoices to all my customers','It makes them all. You say yes, then they go.'],['Who sells coffee in my city?','It reads many pages and gives you a report.']];
-press('modes',i=>{PICK.mode=i;$('mg').onclick=i?null:e=>{e.preventDefault();$('hc').click()};$('mg').href=i?'/ai/chat?prompt='+encodeURIComponent(MD[i][0]):'/ai/';$('mq').textContent=MD[i][0];$('ma').textContent=MD[i][1]});
+const MW=['Fast answers for easy questions.','Looks on the internet and shows where it found the answer. Needs a free account.','Thinks longer about hard questions. Needs a free account.','Does a job in many steps. You say yes first. Needs a free account.','Reads many pages and writes a report. Needs a free account.'];press('modes',i=>{PICK.mode=i;window.mzMode=i;$('q3').placeholder=MD[i][0];$('ma').textContent=MW[i]});
 // 3 website, store or app: opens the real builder with everything filled in
 const KD=['site','store','app'],bl=()=>{const n=$('bn').value.trim(),d=$('bd').value.trim(),u=new URLSearchParams();if(n)u.set('name',n);if(d)u.set('desc',d);if(PICK.kind)u.set('kind',KD[PICK.kind]);$('bm').href='/launch'+(''+u?'?'+u:'');$('bm').textContent=['Make my website','Open my store','Make my app'][PICK.kind];setName(n)};
 press('kind',i=>{PICK.kind=i;bl()});$('bn').oninput=$('bd').oninput=bl;$('bf').onsubmit=e=>{e.preventDefault();$('bm').click()};
@@ -159,7 +159,7 @@ press('kind',i=>{PICK.kind=i;bl()});$('bn').oninput=$('bd').oninput=bl;$('bf').o
 const AP={pos:['cart','Point of sale'],accounting:['acc','Accounting'],invoicing:['doc','Invoices'],crm:['ppl','Customers'],appointments:['cal','Bookings'],inventory:['shop','Stock'],payroll:['pay','Salary'],expenses:['pay','Expenses']};
 $('aps').innerHTML=Object.entries(AP).map(([k,[,n]])=>`<button data-k="${k}">${n}</button>`).join('');press('aps',(i,e)=>{const[g,n]=AP[e.dataset.k];PICK.app=e.dataset.k=='expenses'?an.order.lastIndexOf(g):an.order.indexOf(g);$('apo').href='/apps#'+e.dataset.k;$('apo').textContent='Open '+n});
 // 5 office
-const OF=[['Write a letter','/ai'],['Make a table','/ai'],['Make slides','/ai'],['Open the PDF editor','/pdf-editor']];press('ofs',i=>{PICK.page=PICK.page==i?-1:i;$('ofo').href=''+OF[i][1];$('ofo').textContent=OF[i][0]});
+const OF=[['Write a Word document','/ai/office'],['Make an Excel table','/ai/office'],['Make PowerPoint slides','/ai/office'],['Open the PDF editor','/pdf-editor'],['Change Word, Excel and PDF','/office-converter']];press('ofs',i=>{PICK.page=PICK.page==i?-1:i;$('ofo').href=''+OF[i][1];$('ofo').textContent=OF[i][0]});
 // the ask boxes always write by themselves, until the visitor types
 const q=$('q1'),ex='Make a website for my coffee shop',EX=[ex,'Open an online store for my shoes','Write an invoice for my customer','Correct a mistake in my PDF','Check if my website is safe','Plan my marketing for this month','How much profit did I make?'];let mine=0;drawQ(ex);document.fonts?.ready.then(()=>drawQ(mine&&q.value?q.value:ex));
 {let i=0,n=0,d=1;const w=()=>{let ms=62;const e=window.muzT?muzT(EX[i]):EX[i];if(d>0){if(++n>=e.length){d=-1;ms=1900}}else{n-=2;ms=22;if(n<=0){n=0;d=1;i=(i+1)%EX.length;ms=350}}for(const b of[q,$('q2')])if(!b.dataset.m)b.placeholder=e.slice(0,max(n,1));setTimeout(w,ms)};still?(q.placeholder=$('q2').placeholder=ex):w()}

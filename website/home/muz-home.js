@@ -98,6 +98,7 @@
   }
   [['af', 'q1'], ['af2', 'q2']].forEach(function (p) { var f = $(p[0]), n = f.querySelector('.nt'); wire(f, $(p[1]), function (s) { n.textContent = s ? T(s) : ''; n.hidden = !s; }, ask); });
   wire($('cf'), inp, note, ask);
+  $('af3').addEventListener('submit', function (e) { e.preventDefault(); var b = $('q3'), v = b.value.trim(); if (!v) { b.focus(); return; } b.value = ''; b.blur(); if (window.mzMode) location.href = '/ai/chat?prompt=' + encodeURIComponent(v); else ask(v); });
   inp.addEventListener('keydown', function (e) { if (e.key == 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('cf').requestSubmit(); } });
   d.querySelectorAll('.fl button').forEach(function (b) { b.onclick = function () { pick(null); }; });
   $('cx').onclick = close; $('cw').onclick = function () { if (busy) return; hush(); thread = []; pick(null); $('cs').hidden = true; note(''); draw(); inp.focus(); };
