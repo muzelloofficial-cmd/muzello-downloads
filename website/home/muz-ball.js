@@ -20,7 +20,7 @@ $('bg').style.cssText=`height:${NZ*100}vh;top:0;bottom:auto;will-change:transfor
 try{window.createImageBitmap=undefined}catch(e){} // pictures inside the 3D file load as plain images
 const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
 const get=async(u,f)=>{const r=await fetch(u);if(!r.ok)throw Error(u);const n=r.headers.get('content-length')||1.68e6,d=r.body.getReader(),b=[];let g=0;for(;;){const{done,value}=await d.read();if(done)break;b.push(value);g+=value.length;f&&f(g/n)}return new Blob(b)};
-const [an,glb]=await Promise.all([fetch('/assets/muz-ball.json?v=3').then(r=>r.json()),get('/assets/muz-ball.glb?v=3',p=>$('ld').style.width=min(96,p*96)+'%').then(b=>b.arrayBuffer()).then(b=>loader.parseAsync(b,''))]);
+const [an,glb]=await Promise.all([fetch('/assets/muz-ball.json?v=4').then(r=>r.json()),get('/assets/muz-ball.glb?v=4',p=>$('ld').style.width=min(96,p*96)+'%').then(b=>b.arrayBuffer()).then(b=>loader.parseAsync(b,''))]);
 const N={};for(const o of[...glb.scene.children])N[o.name]=o;let glow=[],coreG=[],lapS;
 const glass=(op,c)=>new T.MeshPhysicalMaterial({color:c||0xffffff,roughness:.02,metalness:0,transparent:true,opacity:op,depthWrite:false,envMapIntensity:2.2,clearcoat:1,clearcoatRoughness:0});
 glb.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material;o.castShadow=o.receiveShadow=true;if(m.transmission>0){o.material=glass(.13);o.castShadow=false;o.renderOrder=5;return}

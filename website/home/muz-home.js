@@ -109,7 +109,7 @@
   // other pages open a question here: /?ask=...
   var a = new URLSearchParams(location.search).get('ask'); if (a) { history.replaceState(null, '', location.pathname); ask(a.slice(0, 2000)); }
   // old section addresses still work
-  if (/^#(features|ai-os|build-and-secure|industries|secure|compare|faq|shop-[a-z]+|mzs-[a-z]+)$/.test(location.hash)) location.replace('/ai/' + location.hash);
+  if (/^#(features|ai-os|build-and-secure|industries|secure|compare|faq|shop-[a-z]+|mzs-[a-z]+)$/.test(location.hash)) location.replace('/ai/?tour=1' + location.hash);
   if (location.hash == '#plans') location.hash = '#prices';
   // dark or light, shared with all other pages
   function theme(x) { d.documentElement.classList.toggle('dark', x == 'dark'); $('th').setAttribute('aria-pressed', x == 'dark'); }
