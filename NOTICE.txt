@@ -1,0 +1,1 @@
+SANA-Sprint 0.6B (NVIDIA, Apache 2.0), browser files by UtopiaIA (Apache 2.0), weights made smaller (4 and 8 bit) by MUZELLO on 2026-12-30. fast.onnx: TAESANA decoder by Ollin Boer Bohan (MIT).
